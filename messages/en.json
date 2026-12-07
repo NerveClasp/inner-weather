@@ -1,20 +1,18 @@
 {
 	"$schema": "https://inlang.com/schema/inlang-message-format",
-	"app_name": "What am I feeling?",
-	"app_description": "A calm, private tool to figure out what you feel — starting from the body — and what to do about it.",
+	"app_name": "Inner Weather",
+	"app_description": "Figure out what you feel, starting from the body — and what helps. Private, offline, no account.",
 	"nav_home": "Check in",
 	"nav_history": "History",
 	"nav_settings": "Settings",
 	"nav_sos": "SOS",
 	"nav_label": "Main",
-
 	"common_next": "Next",
 	"common_back": "Back",
 	"common_cancel": "Cancel",
 	"common_cant_tell": "Can’t tell",
 	"common_step": "Step {n} of {total}",
 	"common_close": "Close",
-
 	"home_title": "How are you, really?",
 	"home_sub": "A minute of taps to figure out what’s going on inside — and one thing to do about it.",
 	"home_start": "Start check-in",
@@ -22,22 +20,17 @@
 	"home_sos_hint": "Already overwhelmed? Tap SOS — no questions asked.",
 	"home_last": "Last entry: {when}",
 	"home_privacy": "Everything stays on this device.",
-
 	"needs_title": "First, body basics",
 	"needs_sub": "Unmet needs often feel like emotions. Tap any that might be true.",
-
 	"feel_energy_title": "How much energy is in your body?",
 	"feel_valence_title": "Does it feel more pleasant or unpleasant?",
 	"feel_hint": "A rough guess is enough.",
-
 	"body_title": "Where do you notice something?",
 	"body_sub": "Tap the figure or the list.",
 	"body_sensations_title": "What kind of feeling?",
 	"body_nothing_hint": "Can’t feel anything specific? That’s common — just tap Next.",
-
 	"context_title": "Anything happen in the last few hours?",
 	"context_sub": "Optional. Pick any that fit.",
-
 	"emotions_title": "It might be…",
 	"emotions_sub": "Guesses based on your answers. Tap the ones that fit — or none.",
 	"emotions_none_title": "Not enough to guess from",
@@ -54,7 +47,6 @@
 	"emotions_continue": "Continue",
 	"emotions_more": "More",
 	"emotions_less": "Less",
-
 	"action_needs_title": "Body first",
 	"action_title": "Try this",
 	"action_another": "Something else",
@@ -67,7 +59,6 @@
 	"outcome_better": "Better",
 	"outcome_same": "Same",
 	"outcome_worse": "Worse",
-
 	"done_title": "Saved",
 	"done_sub_better": "Good. It’s in your history now, so it’ll be suggested sooner next time.",
 	"done_sub_same": "That’s useful to know too. Feelings pass, even without fixing them.",
@@ -81,7 +72,6 @@
 	"done_again": "New check-in",
 	"done_history": "Open history",
 	"storage_failed": "Couldn’t save — browser storage is full or disabled.",
-
 	"sos_title": "Pause. This will pass.",
 	"sos_landing_sub": "Breathe with the circle if it helps. Or pick what fits:",
 	"sos_landing_sub_nobody": "Let your eyes wander slowly around the room. Or pick what fits:",
@@ -106,25 +96,21 @@
 	"sos_crisis": "In danger, or thinking of hurting yourself?",
 	"sos_crisis_ua": "Ukraine",
 	"sos_crisis_other": "Other countries: findahelpline.com",
-
 	"breath_in": "Breathe in",
 	"breath_more": "a little more",
 	"breath_out": "slowly out…",
 	"breath_count": "Breaths: {n}",
 	"breath_pause": "Pause",
 	"breath_resume": "Resume",
-
 	"grounding_found": "Found one",
 	"grounding_done": "Done. You’re here, now.",
 	"grounding_again": "Again",
 	"grounding_progress": "{n} of {total}",
-
 	"timer_start": "Start {time} timer",
 	"timer_pause": "Pause",
 	"timer_resume": "Resume",
 	"timer_reset": "Reset",
 	"timer_done": "Time’s up. Take your time.",
-
 	"history_title": "History",
 	"history_empty": "No entries yet. Your check-ins will show up here.",
 	"history_day_empty": "Nothing logged this day.",
@@ -148,7 +134,6 @@
 	"history_sos": "SOS",
 	"history_details": "Details",
 	"history_today": "Today",
-
 	"settings_title": "Settings",
 	"settings_language": "Language",
 	"settings_section_support": "How the app helps",
@@ -180,5 +165,8 @@
 	"settings_install_button": "Install",
 	"settings_section_about": "About",
 	"settings_about_text": "A self-help tool, not a medical device or a diagnosis. Emotion suggestions are guesses for you to check against your own experience. If you’re struggling a lot, please reach out to a professional or someone you trust.",
-	"settings_about_research": "What it’s based on"
+	"settings_about_research": "What it’s based on",
+	"app_tagline": "What am I feeling — and what helps?",
+	"header_home": "Inner Weather — home",
+	"header_language": "Language"
 }

@@ -1,6 +1,6 @@
 {
-	"name": "What am I feeling? · Що я відчуваю?",
-	"short_name": "Feelings",
+	"name": "Inner Weather · Внутрішня погода",
+	"short_name": "Inner Weather",
 	"description": "Figure out what you feel, starting from the body — and what to do about it. Private, offline, no account.",
 	"start_url": "./",
 	"scope": "./",

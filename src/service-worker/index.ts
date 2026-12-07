@@ -4,7 +4,7 @@ import { assets, immutable, prerendered } from '$app/manifest';
 // Offline-first: the whole app (code, prerendered pages, static files) is cached on install.
 // No user data ever passes through here — the journal lives in localStorage.
 
-/** The worker is served from the app root, so its directory is the base path (e.g. "/ohwhatafeeling/"). */
+/** The worker is served from the app root, so its directory is the base path (e.g. "/inner-weather/"). */
 const BASE = new URL('./', self.location.href).pathname;
 
 const toUrl = (path: string) => BASE + path.replace(/^\//, '');

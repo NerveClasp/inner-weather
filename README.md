@@ -1,4 +1,6 @@
-# What am I feeling? · Що я відчуваю?
+# Inner Weather · Внутрішня погода
+
+Feelings are like weather: real, changing, nobody's fault, and they pass.
 
 A calm, private, offline tool for figuring out what you're feeling, **starting from the body**, and what to do about it.
 It's made for autistic / ADHD people and anyone with alexithymia, for whom "what do you feel?" often comes back as static.
@@ -36,11 +38,11 @@ yarn dev                 # local dev server
 yarn run check           # types (app + service worker); note: `yarn check` is a different, built-in command
 yarn vitest run          # unit tests
 yarn run lint            # prettier + eslint
-BASE_PATH=/ohwhatafeeling yarn build && BASE_PATH=/ohwhatafeeling npx vite preview
+BASE_PATH=/inner-weather yarn build && BASE_PATH=/inner-weather npx vite preview
 ```
 
 Stack: SvelteKit (static adapter, client-only), Svelte 5 runes, XState v5, Tailwind CSS 4, Paraglide. See [`AGENTS.md`](AGENTS.md) for the conventions.
 
 ## Deploying to GitHub Pages
 
-Pushing to `main` runs `.github/workflows/deploy.yml`. In the repository settings, set **Pages → Source** to **GitHub Actions** once.
+Create the repository as `inner-weather`: the site is served at `/<repo-name>/`, which CI reads from the repo name. Pushing to `main` runs `.github/workflows/deploy.yml`. In the repository settings, set **Pages → Source** to **GitHub Actions** once.

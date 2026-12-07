@@ -20,9 +20,8 @@
 </script>
 
 {#if step === 'idle'}
-	<section class="flex min-h-[70dvh] flex-col justify-center gap-8">
+	<section class="flex min-h-[65dvh] flex-col justify-center gap-8">
 		<header class="flex flex-col gap-3">
-			<p class="text-sm tracking-wide text-emerald-400/80">{m.app_name()}</p>
 			<h1 class="text-3xl leading-tight font-semibold text-zinc-50">{m.home_title()}</h1>
 			<p class="text-base leading-relaxed text-zinc-400">{m.home_sub()}</p>
 		</header>

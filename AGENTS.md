@@ -1,4 +1,4 @@
-# Project: What am I feeling? / Що я відчуваю? (PWA)
+# Project: Inner Weather / Внутрішня погода (PWA)
 
 ## 1. Огляд проєкту та Доменна логіка
 
@@ -34,8 +34,8 @@
 - Перевірка типів: `yarn run check` (саме `yarn run` — у Yarn 1 `yarn check` це вбудована команда, а не скрипт). Перевіряє і застосунок, і service worker.
 - Юніт-тести: `yarn vitest run`
 - Лінт/формат: `yarn run lint` / `yarn run format`
-- Збірка під GitHub Pages: `BASE_PATH=/ohwhatafeeling yarn build`
-- Локальний перегляд збірки: `BASE_PATH=/ohwhatafeeling npx vite preview` (після кожної перезбірки перезапускай preview — він кешує список файлів).
+- Збірка під GitHub Pages: `BASE_PATH=/inner-weather yarn build`
+- Локальний перегляд збірки: `BASE_PATH=/inner-weather npx vite preview` (після кожної перезбірки перезапускай preview — він кешує список файлів).
 
 ---
 

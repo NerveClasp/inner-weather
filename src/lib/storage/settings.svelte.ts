@@ -1,4 +1,4 @@
-export const SETTINGS_KEY = 'ohwhatafeeling.settings.v1';
+export const SETTINGS_KEY = 'inner-weather.settings.v1';
 
 export type MotionPreference = 'system' | 'reduce' | 'allow';
 

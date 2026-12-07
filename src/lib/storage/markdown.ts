@@ -12,7 +12,7 @@ import {
 import type { CheckInLogEntry, Localized, Outcome, SosMode } from '../domain/types.js';
 
 const L = {
-	title: { en: 'Feelings journal', uk: 'Щоденник відчуттів' },
+	title: { en: 'Inner Weather — journal', uk: 'Внутрішня погода — щоденник' },
 	exported: { en: 'Exported', uk: 'Експортовано' },
 	empty: { en: '_No entries yet._', uk: '_Записів поки нема._' },
 	sos: { en: 'SOS', uk: 'SOS' },

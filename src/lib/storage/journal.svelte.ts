@@ -1,8 +1,8 @@
 import type { CheckInLogEntry } from '../domain/types.js';
 import { parseEntries } from './validate.js';
 
-export const JOURNAL_KEY = 'ohwhatafeeling.journal.v1';
-const APP_ID = 'ohwhatafeeling';
+export const JOURNAL_KEY = 'inner-weather.journal.v1';
+const APP_ID = 'inner-weather';
 
 function byNewest(a: CheckInLogEntry, b: CheckInLogEntry): number {
 	return b.timestamp.localeCompare(a.timestamp);

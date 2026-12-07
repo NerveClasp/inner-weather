@@ -30,7 +30,7 @@ describe('parseEntry', () => {
 describe('parseEntries', () => {
 	it('accepts a backup envelope and counts skipped items', () => {
 		const result = parseEntries({
-			app: 'ohwhatafeeling',
+			app: 'inner-weather',
 			entries: [{ id: 'a', timestamp: '2026-12-01T10:00:00Z' }, { nope: true }]
 		});
 		expect(result.entries).toHaveLength(1);

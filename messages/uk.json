@@ -1,20 +1,18 @@
 {
 	"$schema": "https://inlang.com/schema/inlang-message-format",
-	"app_name": "Що я відчуваю?",
-	"app_description": "Спокійний приватний інструмент, щоб зрозуміти, що відчуваєш, — починаючи з тіла, — і що з цим робити.",
+	"app_name": "Внутрішня погода",
+	"app_description": "Зрозумій, що відчуваєш, починаючи з тіла, — і що допоможе. Приватно, офлайн, без акаунта.",
 	"nav_home": "Запис",
 	"nav_history": "Історія",
 	"nav_settings": "Налаштування",
 	"nav_sos": "SOS",
 	"nav_label": "Головне меню",
-
 	"common_next": "Далі",
 	"common_back": "Назад",
 	"common_cancel": "Скасувати",
 	"common_cant_tell": "Не можу сказати",
 	"common_step": "Крок {n} з {total}",
 	"common_close": "Закрити",
-
 	"home_title": "Як ти насправді?",
 	"home_sub": "Хвилина натискань, щоб розібратися, що відбувається всередині, — і одна дія, що з цим робити.",
 	"home_start": "Почати",
@@ -22,22 +20,17 @@
 	"home_sos_hint": "Вже накрило? Тисни SOS — без жодних питань.",
 	"home_last": "Останній запис: {when}",
 	"home_privacy": "Усе зберігається лише на цьому пристрої.",
-
 	"needs_title": "Спершу — базові потреби",
 	"needs_sub": "Незадоволені потреби часто відчуваються як емоції. Познач те, що може бути правдою.",
-
 	"feel_energy_title": "Скільки енергії зараз у тілі?",
 	"feel_valence_title": "Це більше приємно чи неприємно?",
 	"feel_hint": "Приблизної відповіді досить.",
-
 	"body_title": "Де в тілі щось відчувається?",
 	"body_sub": "Торкнись фігури або списку.",
 	"body_sensations_title": "Яке це відчуття?",
 	"body_nothing_hint": "Нічого конкретного? Таке часто буває — просто натисни «Далі».",
-
 	"context_title": "Чи сталося щось за останні кілька годин?",
 	"context_sub": "Необовʼязково. Обери, що підходить.",
-
 	"emotions_title": "Можливо, це…",
 	"emotions_sub": "Припущення на основі відповідей. Познач ті, що підходять, — або жодне.",
 	"emotions_none_title": "Замало даних, щоб вгадати",
@@ -54,7 +47,6 @@
 	"emotions_continue": "Далі",
 	"emotions_more": "Більше",
 	"emotions_less": "Менше",
-
 	"action_needs_title": "Спершу тіло",
 	"action_title": "Спробуй це",
 	"action_another": "Щось інше",
@@ -67,7 +59,6 @@
 	"outcome_better": "Краще",
 	"outcome_same": "Так само",
 	"outcome_worse": "Гірше",
-
 	"done_title": "Збережено",
 	"done_sub_better": "Добре. Це вже в історії, тож наступного разу зʼявиться раніше.",
 	"done_sub_same": "Це теж корисно знати. Почуття минають, навіть якщо їх не «лагодити».",
@@ -81,7 +72,6 @@
 	"done_again": "Новий запис",
 	"done_history": "Відкрити історію",
 	"storage_failed": "Не вдалося зберегти — сховище браузера переповнене або вимкнене.",
-
 	"sos_title": "Пауза. Це мине.",
 	"sos_landing_sub": "Дихай разом із колом, якщо це допомагає. Або обери, що підходить:",
 	"sos_landing_sub_nobody": "Повільно поводь очима по кімнаті. Або обери, що підходить:",
@@ -106,25 +96,21 @@
 	"sos_crisis": "Є небезпека або думки зашкодити собі?",
 	"sos_crisis_ua": "Україна",
 	"sos_crisis_other": "Інші країни: findahelpline.com",
-
 	"breath_in": "Вдих",
 	"breath_more": "ще трохи",
 	"breath_out": "повільний видих…",
 	"breath_count": "Подихів: {n}",
 	"breath_pause": "Пауза",
 	"breath_resume": "Продовжити",
-
 	"grounding_found": "Є",
 	"grounding_done": "Готово. Ти тут, зараз.",
 	"grounding_again": "Ще раз",
 	"grounding_progress": "{n} з {total}",
-
 	"timer_start": "Таймер на {time}",
 	"timer_pause": "Пауза",
 	"timer_resume": "Продовжити",
 	"timer_reset": "Скинути",
 	"timer_done": "Час вийшов. Не поспішай.",
-
 	"history_title": "Історія",
 	"history_empty": "Записів поки нема. Тут зʼявлятимуться твої записи.",
 	"history_day_empty": "Цього дня записів нема.",
@@ -148,7 +134,6 @@
 	"history_sos": "SOS",
 	"history_details": "Подробиці",
 	"history_today": "Сьогодні",
-
 	"settings_title": "Налаштування",
 	"settings_language": "Мова",
 	"settings_section_support": "Як допомагає застосунок",
@@ -180,5 +165,8 @@
 	"settings_install_button": "Встановити",
 	"settings_section_about": "Про застосунок",
 	"settings_about_text": "Це інструмент самодопомоги, а не медичний пристрій і не діагноз. Підказки про емоції — це припущення, які варто звірити з власним досвідом. Якщо дуже важко — звернися до фахівця або людини, якій довіряєш.",
-	"settings_about_research": "На чому це базується"
+	"settings_about_research": "На чому це базується",
+	"app_tagline": "Що я відчуваю — і що допоможе?",
+	"header_home": "Внутрішня погода — на головну",
+	"header_language": "Мова"
 }

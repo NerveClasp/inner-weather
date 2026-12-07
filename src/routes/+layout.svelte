@@ -6,6 +6,7 @@
 	import { i18n } from '#lib/i18n.svelte.js';
 	import { journal } from '#lib/storage/journal.svelte.js';
 	import { settings } from '#lib/storage/settings.svelte.js';
+	import AppHeader from '#lib/ui/AppHeader.svelte';
 	import BottomNav from '#lib/ui/BottomNav.svelte';
 	import SosOverlay from '#lib/sos/SosOverlay.svelte';
 
@@ -31,15 +32,15 @@
 </script>
 
 <svelte:head>
-	<title>{m.app_name()}</title>
-	<meta name="description" content={m.app_description()} />
+	<!-- svelte:head sits outside the {#key} below, so pass the locale explicitly to stay reactive. -->
+	<title>{m.app_name({}, { locale: i18n.current })}</title>
+	<meta name="description" content={m.app_description({}, { locale: i18n.current })} />
 </svelte:head>
 
 {#key i18n.current}
 	<div class="flex min-h-dvh flex-col">
-		<main
-			class="mx-auto w-full max-w-xl flex-1 px-4 pt-[max(1.5rem,env(safe-area-inset-top))] pb-32"
-		>
+		<AppHeader />
+		<main class="mx-auto w-full max-w-xl flex-1 px-4 pt-5 pb-32">
 			{@render children()}
 		</main>
 		<BottomNav onsos={openSos} />

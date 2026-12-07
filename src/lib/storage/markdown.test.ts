@@ -25,7 +25,7 @@ const entry: CheckInLogEntry = {
 describe('formatJournalMarkdown', () => {
 	it('renders entries in English', () => {
 		const md = formatJournalMarkdown([entry], 'en');
-		expect(md).toContain('# Feelings journal');
+		expect(md).toContain('# Inner Weather — journal');
 		expect(md).toContain('Anxiety / worry');
 		expect(md).toContain('- **Tried:** Cyclic sighing');
 		expect(md).toContain('- **Result:** helped');
@@ -34,7 +34,7 @@ describe('formatJournalMarkdown', () => {
 
 	it('renders the same entry in Ukrainian', () => {
 		const md = formatJournalMarkdown([entry], 'uk');
-		expect(md).toContain('# Щоденник відчуттів');
+		expect(md).toContain('# Внутрішня погода — щоденник');
 		expect(md).toContain('Тривога / хвилювання');
 		expect(md).toContain('Циклічне зітхання');
 	});
