@@ -1,56 +1,46 @@
-# sv
+# What am I feeling? · Що я відчуваю?
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+A calm, private, offline tool for figuring out what you're feeling, **starting from the body**, and what to do about it.
+It's made for autistic / ADHD people and anyone with alexithymia, for whom "what do you feel?" often comes back as static.
 
-## Creating a project
+English and Ukrainian. No account, no server, no tracking: everything stays in your browser.
 
-If you're seeing this, you've probably already done this step. Congrats!
+## How it works
 
-```sh
-# create a new project
-npx sv create my-app
-```
+1. **Body basics:** hungry, thirsty, tired, in pain, too loud? Unmet needs often feel exactly like emotions.
+2. **Energy and pleasantness:** two taps, and "can't tell" is a fine answer.
+3. **Body map:** where you notice something, and what kind of sensation (tight, heavy, hot, buzzing, hollow, numb…).
+4. **Context:** anything that happened in the last few hours (optional).
+5. **Guesses, not verdicts:** 2–3 likely emotions with how they feel and what they're for. Confirm, pick from the full list, or say "I don't know".
+6. **One thing to do:** a single suggestion, with "something else" if it doesn't fit. Then "did it help?". Over time it learns what works **for you**.
 
-To recreate this project with the same configuration:
+**SOS** is one tap away on every screen. It asks no questions and offers separate help for overload, panic and shutdown, because they need different things. There's always a non-breathing option, and crisis lines are listed.
 
-```sh
-# recreate this project
-npx sv@1.0.1 create --template minimal --types ts --add prettier eslint vitest="usages:unit" playwright tailwindcss="plugins:typography,forms" paraglide="languageTags:en, ua+demo:no" ai-tools="ide:gemini,opencode+tools:svelte-code-writer,svelte-core-bestpractices,svelte-file-editor" --install yarn ohwhatafeeling
-```
+**History:** a month calendar coloured by feeling, entry details, an optional note, Markdown export, and JSON backup/restore.
 
-## Adding features
+## Grounded in research
 
-Add features to your project with `sv add`:
+- Emotion-recognition difficulties in autism are linked to alexithymia and interoception ([Shah et al. 2016](https://pubmed.ncbi.nlm.nih.gov/27253723/)).
+- Emotions have characteristic but overlapping body patterns ([Nummenmaa et al. 2014](https://pubmed.ncbi.nlm.nih.gov/24379370/)). That's why the app combines several signals and offers guesses.
+- Cyclic sighing improved mood more than mindfulness in an RCT ([Balban et al. 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC9873947/)). Breath holds are avoided.
+- Interoceptive training reduced anxiety in autistic adults ([ADIE trial, 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8350004/)), which is why every check-in ends with "did it help?".
+- Body-focused exercises can make some autistic people more anxious, so an "avoid body focus" setting swaps them for outward grounding.
 
-```sh
-npx sv add
-```
+**This is a self-help tool, not a medical device or a diagnosis.**
 
-For example, to add Tailwind CSS:
-
-```sh
-npx sv add tailwindcss
-```
-
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
+## Development
 
 ```sh
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
+yarn install
+yarn dev                 # local dev server
+yarn run check           # types (app + service worker); note: `yarn check` is a different, built-in command
+yarn vitest run          # unit tests
+yarn run lint            # prettier + eslint
+BASE_PATH=/ohwhatafeeling yarn build && BASE_PATH=/ohwhatafeeling npx vite preview
 ```
 
-## Building
+Stack: SvelteKit (static adapter, client-only), Svelte 5 runes, XState v5, Tailwind CSS 4, Paraglide. See [`AGENTS.md`](AGENTS.md) for the conventions.
 
-To create a production version of your app:
+## Deploying to GitHub Pages
 
-```sh
-npm run build
-```
-
-You can preview the production build with `npm run preview`.
-
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+Pushing to `main` runs `.github/workflows/deploy.yml`. In the repository settings, set **Pages → Source** to **GitHub Actions** once.

@@ -22,14 +22,19 @@ export default defineConfig({
 				strict: true
 			}),
 			paths: {
-				base: (process.argv.includes('dev') ? '' : (process.env.BASE_PATH as `/${string}` | '' | undefined)) || ''
+				base:
+					(process.argv.includes('dev')
+						? ''
+						: (process.env.BASE_PATH as `/${string}` | '' | undefined)) || ''
 			}
 		}),
 
 		paraglideVitePlugin({
 			project: './project.inlang',
 			outdir: './src/lib/paraglide',
-			emitTsDeclarations: true
+			emitTsDeclarations: true,
+			// Static PWA on GitHub Pages: no URL prefixes, no server. Saved choice → browser language → English.
+			strategy: ['localStorage', 'preferredLanguage', 'baseLocale']
 		})
 	],
 	test: {

@@ -1,170 +1,244 @@
-import { setup, assign } from 'xstate';
-import type { SensorId, EmotionId } from '../types.js';
-import { resolveEmotionFromSensors, EMOTION_PROFILES } from '../domain/somaticMap.js';
+import { assign, setup } from 'xstate';
+import { guessEmotions } from '../domain/infer.js';
+import type {
+	BodyRegionId,
+	CheckInLogEntry,
+	ContextId,
+	EmotionId,
+	Energy,
+	NeedId,
+	Outcome,
+	SensationId,
+	ToolId,
+	Valence
+} from '../domain/types.js';
 
 export interface CheckInContext {
-	selectedSensors: SensorId[];
-	selectedContextTags: string[];
-	detectedEmotion: EmotionId;
-	executedAction: string;
-	wasPanic: boolean;
+	id: string;
+	startedAt: string;
+	includeNeeds: boolean;
+	needs: NeedId[];
+	energy: Energy | null;
+	valence: Valence | null;
+	bodyRegions: BodyRegionId[];
+	sensations: SensationId[];
+	contextTags: ContextId[];
+	suggestedEmotions: EmotionId[];
+	confirmedEmotions: EmotionId[];
+	executedTools: ToolId[];
+	outcome: Outcome | null;
 }
 
 export type CheckInEvent =
-	| { type: 'START_CHECKIN' }
-	| { type: 'TOGGLE_SENSOR'; sensor: SensorId }
-	| { type: 'CONFIRM_SENSORS' }
-	| { type: 'TOGGLE_CONTEXT_TAG'; tag: string }
-	| { type: 'PROCEED_TO_DIAGNOSIS' }
-	| { type: 'OVERRIDE_EMOTION'; emotion: EmotionId }
-	| { type: 'PROCEED_TO_ACTION' }
-	| { type: 'ACTION_DONE' }
-	| { type: 'TRIGGER_PANIC' }
-	| { type: 'EXIT_PANIC' }
-	| { type: 'RESTART' }
-	| { type: 'PREV' };
+	| { type: 'START'; id: string; timestamp: string; includeNeeds: boolean }
+	| { type: 'TOGGLE_NEED'; need: NeedId }
+	| { type: 'SET_ENERGY'; energy: Energy | null }
+	| { type: 'SET_VALENCE'; valence: Valence | null }
+	| { type: 'TOGGLE_REGION'; region: BodyRegionId }
+	| { type: 'TOGGLE_SENSATION'; sensation: SensationId }
+	| { type: 'TOGGLE_CONTEXT'; tag: ContextId }
+	| { type: 'TOGGLE_EMOTION'; emotion: EmotionId }
+	| { type: 'NEXT' }
+	| { type: 'BACK' }
+	| { type: 'FINISH'; outcome: Outcome | null; tool: ToolId | null }
+	| { type: 'CANCEL' }
+	| { type: 'RESTART' };
 
+export type CheckInStep =
+	'idle' | 'needs' | 'feel' | 'body' | 'context' | 'emotions' | 'action' | 'done';
+
+function toggle<T>(list: readonly T[], item: T): T[] {
+	return list.includes(item) ? list.filter((x) => x !== item) : [...list, item];
+}
+
+function emptyContext(): CheckInContext {
+	return {
+		id: '',
+		startedAt: '',
+		includeNeeds: true,
+		needs: [],
+		energy: null,
+		valence: null,
+		bodyRegions: [],
+		sensations: [],
+		contextTags: [],
+		suggestedEmotions: [],
+		confirmedEmotions: [],
+		executedTools: [],
+		outcome: null
+	};
+}
+
+export function toLogEntry(ctx: CheckInContext): CheckInLogEntry {
+	return {
+		v: 1,
+		id: ctx.id,
+		timestamp: ctx.startedAt,
+		kind: 'checkin',
+		needs: [...ctx.needs],
+		energy: ctx.energy,
+		valence: ctx.valence,
+		bodyRegions: [...ctx.bodyRegions],
+		sensations: [...ctx.sensations],
+		contextTags: [...ctx.contextTags],
+		suggestedEmotions: [...ctx.suggestedEmotions],
+		confirmedEmotions: [...ctx.confirmedEmotions],
+		executedTools: [...ctx.executedTools],
+		outcome: ctx.outcome,
+		wasPanic: false,
+		sosMode: null,
+		note: ''
+	};
+}
+
+/**
+ * Bottom-up check-in: body basics → energy/valence → body signals → context → emotion guesses →
+ * one action → "did it help?". Every step can be skipped; "I don't know" is always a valid answer.
+ *
+ * `persist` is a placeholder action: provide the real implementation with `.provide()`.
+ */
 export const checkInMachine = setup({
 	types: {
 		context: {} as CheckInContext,
 		events: {} as CheckInEvent
 	},
+	guards: {
+		wantsNeeds: ({ event }) => event.type === 'START' && event.includeNeeds,
+		hadNeeds: ({ context }) => context.includeNeeds
+	},
 	actions: {
-		toggleSensor: assign({
-			selectedSensors: ({ context, event }) => {
-				if (event.type !== 'TOGGLE_SENSOR') return context.selectedSensors;
-				const exists = context.selectedSensors.includes(event.sensor);
-				return exists
-					? context.selectedSensors.filter((s) => s !== event.sensor)
-					: [...context.selectedSensors, event.sensor];
+		start: assign(({ event }) => {
+			if (event.type !== 'START') return {};
+			return {
+				...emptyContext(),
+				id: event.id,
+				startedAt: event.timestamp,
+				includeNeeds: event.includeNeeds
+			};
+		}),
+		reset: assign(() => emptyContext()),
+		toggleNeed: assign({
+			needs: ({ context, event }) =>
+				event.type === 'TOGGLE_NEED' ? toggle(context.needs, event.need) : context.needs
+		}),
+		setEnergy: assign({
+			energy: ({ context, event }) => (event.type === 'SET_ENERGY' ? event.energy : context.energy)
+		}),
+		setValence: assign({
+			valence: ({ context, event }) =>
+				event.type === 'SET_VALENCE' ? event.valence : context.valence
+		}),
+		toggleRegion: assign({
+			bodyRegions: ({ context, event }) =>
+				event.type === 'TOGGLE_REGION'
+					? toggle(context.bodyRegions, event.region)
+					: context.bodyRegions
+		}),
+		toggleSensation: assign({
+			sensations: ({ context, event }) =>
+				event.type === 'TOGGLE_SENSATION'
+					? toggle(context.sensations, event.sensation)
+					: context.sensations
+		}),
+		toggleContext: assign({
+			contextTags: ({ context, event }) => {
+				if (event.type !== 'TOGGLE_CONTEXT') return context.contextTags;
+				// "Nothing I can name" is exclusive with concrete tags.
+				if (event.tag === 'nothing')
+					return context.contextTags.includes('nothing') ? [] : ['nothing'];
+				return toggle(
+					context.contextTags.filter((t) => t !== 'nothing'),
+					event.tag
+				);
 			}
 		}),
-		toggleContextTag: assign({
-			selectedContextTags: ({ context, event }) => {
-				if (event.type !== 'TOGGLE_CONTEXT_TAG') return context.selectedContextTags;
-				const exists = context.selectedContextTags.includes(event.tag);
-				return exists
-					? context.selectedContextTags.filter((t) => t !== event.tag)
-					: [...context.selectedContextTags, event.tag];
-			}
+		suggest: assign(({ context }) => {
+			const suggested = guessEmotions(context).map((g) => g.id);
+			return {
+				suggestedEmotions: suggested,
+				// keep earlier confirmations when going back and forth
+				confirmedEmotions: context.confirmedEmotions
+			};
 		}),
-		computeEmotion: assign({
-			detectedEmotion: ({ context }) => resolveEmotionFromSensors(context.selectedSensors)
+		toggleEmotion: assign({
+			confirmedEmotions: ({ context, event }) =>
+				event.type === 'TOGGLE_EMOTION'
+					? toggle(context.confirmedEmotions, event.emotion)
+					: context.confirmedEmotions
 		}),
-		overrideEmotion: assign({
-			detectedEmotion: ({ context, event }) => {
-				if (event.type !== 'OVERRIDE_EMOTION') return context.detectedEmotion;
-				return event.emotion;
-			}
+		finish: assign(({ event }) => {
+			if (event.type !== 'FINISH') return {};
+			return { outcome: event.outcome, executedTools: event.tool ? [event.tool] : [] };
 		}),
-		recordActionTitle: assign({
-			executedAction: ({ context }) => EMOTION_PROFILES[context.detectedEmotion].action.title
-		}),
-		markPanic: assign({
-			wasPanic: true,
-			detectedEmotion: 'overload',
-			selectedSensors: ({ context }) =>
-				context.selectedSensors.length > 0 ? context.selectedSensors : (['shoulders'] as SensorId[]),
-			executedAction: 'Аварійне знеструмлення сенсорики (SOS 4-7-8)'
-		}),
-		resetContext: assign({
-			selectedSensors: [] as SensorId[],
-			selectedContextTags: [] as string[],
-			detectedEmotion: 'burnout' as EmotionId,
-			executedAction: '',
-			wasPanic: false
-		})
+		persist: () => {
+			/* provided by the app */
+		}
 	}
 }).createMachine({
-	id: 'checkInDebugger',
+	id: 'checkIn',
 	initial: 'idle',
-	context: {
-		selectedSensors: [],
-		selectedContextTags: [],
-		detectedEmotion: 'burnout',
-		executedAction: '',
-		wasPanic: false
-	},
+	context: emptyContext(),
 	on: {
-		TRIGGER_PANIC: {
-			target: '.panic',
-			actions: 'markPanic'
-		}
+		CANCEL: { target: '.idle', actions: 'reset' }
 	},
 	states: {
 		idle: {
 			on: {
-				START_CHECKIN: {
-					target: 'sensors',
-					actions: 'resetContext'
-				}
+				START: [
+					{ guard: 'wantsNeeds', target: 'needs', actions: 'start' },
+					{ target: 'feel', actions: 'start' }
+				]
 			}
 		},
-		sensors: {
+		needs: {
 			on: {
-				TOGGLE_SENSOR: {
-					actions: 'toggleSensor'
-				},
-				CONFIRM_SENSORS: {
-					target: 'context',
-					actions: 'computeEmotion'
-				},
-				RESTART: {
-					target: 'idle',
-					actions: 'resetContext'
-				}
+				TOGGLE_NEED: { actions: 'toggleNeed' },
+				NEXT: 'feel',
+				BACK: { target: 'idle', actions: 'reset' }
+			}
+		},
+		feel: {
+			on: {
+				SET_ENERGY: { actions: 'setEnergy' },
+				SET_VALENCE: { actions: 'setValence' },
+				NEXT: 'body',
+				BACK: [
+					{ guard: 'hadNeeds', target: 'needs' },
+					{ target: 'idle', actions: 'reset' }
+				]
+			}
+		},
+		body: {
+			on: {
+				TOGGLE_REGION: { actions: 'toggleRegion' },
+				TOGGLE_SENSATION: { actions: 'toggleSensation' },
+				NEXT: 'context',
+				BACK: 'feel'
 			}
 		},
 		context: {
 			on: {
-				TOGGLE_CONTEXT_TAG: {
-					actions: 'toggleContextTag'
-				},
-				PROCEED_TO_DIAGNOSIS: {
-					target: 'diagnosis',
-					actions: 'computeEmotion'
-				},
-				PREV: 'sensors'
+				TOGGLE_CONTEXT: { actions: 'toggleContext' },
+				NEXT: { target: 'emotions', actions: 'suggest' },
+				BACK: 'body'
 			}
 		},
-		diagnosis: {
+		emotions: {
 			on: {
-				OVERRIDE_EMOTION: {
-					actions: 'overrideEmotion'
-				},
-				PROCEED_TO_ACTION: {
-					target: 'action',
-					actions: 'recordActionTitle'
-				},
-				PREV: 'context'
+				TOGGLE_EMOTION: { actions: 'toggleEmotion' },
+				NEXT: 'action',
+				BACK: 'context'
 			}
 		},
 		action: {
 			on: {
-				ACTION_DONE: {
-					target: 'completed',
-					actions: 'recordActionTitle'
-				},
-				PREV: 'diagnosis'
+				FINISH: { target: 'done', actions: ['finish', 'persist'] },
+				BACK: 'emotions'
 			}
 		},
-		completed: {
+		done: {
 			on: {
-				RESTART: {
-					target: 'idle',
-					actions: 'resetContext'
-				}
-			}
-		},
-		panic: {
-			on: {
-				EXIT_PANIC: {
-					target: 'idle',
-					actions: 'resetContext'
-				},
-				ACTION_DONE: {
-					target: 'completed'
-				}
+				RESTART: { target: 'idle', actions: 'reset' }
 			}
 		}
 	}
