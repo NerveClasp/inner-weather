@@ -46,3 +46,5 @@ Stack: SvelteKit (static adapter, client-only), Svelte 5 runes, XState v5, Tailw
 ## Deploying to GitHub Pages
 
 Create the repository as `inner-weather`: the site is served at `/<repo-name>/`, which CI reads from the repo name. Pushing to `main` runs `.github/workflows/deploy.yml`. In the repository settings, set **Pages → Source** to **GitHub Actions** once.
+
+### Temp to test the deploy
